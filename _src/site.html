@@ -192,9 +192,6 @@ section.s{padding:96px 0;position:relative}
 .four span{font-size:15.5px;color:rgba(231,241,238,.78)}
 
 /* livres */
-.typo+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pub .c{position:relative}
-.cov-r{position:relative;aspect-ratio:2/3;width:100%;overflow:hidden}
 .btn-line{border:1px solid var(--rule);color:var(--ink)}
 .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:34px 26px;align-items:start}
 .portrait{margin-top:26px;max-width:340px;aspect-ratio:1/1.04;overflow:hidden;box-shadow:0 30px 50px -28px rgba(8,32,47,.7);position:relative}
@@ -519,7 +516,7 @@ footer svg.land{position:absolute;left:0;right:0;top:0;width:100%;height:150px;o
           <p>De l'ère de l'effondrement au renouveau civilisationnel. Paru le 20 décembre 2026, le livre d'Alain Ruffion soutient que l'intelligence spirituelle des dirigeants est une compétence laïque, que la recherche sait définir, mesurer et cultiver.</p>
           <div class="cta"><a class="btn btn-glacier" data-amz="B0HX32GN48" href="#" target="_blank" rel="noopener">Le livre sur Amazon <i>→</i></a><a class="btn btn-ghost" href="#intelligence-spirituelle">Lire la présentation</a></div>
         </div>
-        <div class="cov-r tilt rv"><div class="typo a" aria-hidden="true"><i>Alain Ruffion</i><b>Intelligence spirituelle et leadership</b><img src="assets/rosace-light.png" alt=""></div><img class="ph" src="https://m.media-amazon.com/images/I/61zbE3tU13L._SY466_.jpg" alt="Couverture du livre Intelligence spirituelle et leadership" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <img class="tilt rv" src="assets/cov_intelligence.jpg" width="640" height="960" alt="Couverture du livre Intelligence spirituelle et leadership">
       </div>
       <div class="four rv">
         <div><b>Pensée existentielle critique</b><span>Réfléchir avec lucidité au sens, à la mort, à la réalité.</span></div>
@@ -835,7 +832,7 @@ footer svg.land{position:absolute;left:0;right:0;top:0;width:100%;height:150px;o
         <p>Alain Ruffion · 296 pages · broché · ISBN 979-8154846056</p>
         <div class="cta"><a class="btn btn-glacier" data-amz="B0HX32GN48" href="#" target="_blank" rel="noopener">Le livre sur Amazon <i>→</i></a></div>
       </div>
-      <div class="cov-r tilt rv"><div class="typo a" aria-hidden="true"><i>Alain Ruffion</i><b>Intelligence spirituelle et leadership</b><img src="assets/rosace-light.png" alt=""></div><img class="ph" src="https://m.media-amazon.com/images/I/61zbE3tU13L._SY466_.jpg" alt="Couverture du livre Intelligence spirituelle et leadership" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+      <img class="tilt rv" src="assets/cov_intelligence.jpg" width="640" height="960" alt="Couverture du livre Intelligence spirituelle et leadership">
     </div>
   </section>
 
@@ -975,7 +972,7 @@ var CONTACT = ["contact","eranos-institute.fr"].join("@");
 function amz(asin){ return "https://www.amazon.fr/dp/" + asin; }
 
 var BOOKS = [
- {t:"Intelligence spirituelle et leadership", s:"De l'ère de l'effondrement au renouveau civilisationnel", y:"2026", by:"Alain Ruffion · paru le 20 décembre 2026 · broché, 296 pages", neuf:1, typo:"a", remote:"https://m.media-amazon.com/images/I/61zbE3tU13L._SY466_.jpg", asin:"B0HX32GN48",
+ {t:"Intelligence spirituelle et leadership", s:"De l'ère de l'effondrement au renouveau civilisationnel", y:"2026", by:"Alain Ruffion · paru le 20 décembre 2026 · broché, 296 pages", neuf:1, img:"cov_intelligence.jpg", asin:"B0HX32GN48",
   d:"Une civilisation entrée en polycrise a besoin de dirigeants formés à l'intelligence spirituelle, une compétence laïque, mesurable et qui s'entraîne. Alain Ruffion la définit comme une méta-compétence qui oriente six capacités déjà étudiées par la science : le sens de la vie, la transcendance et l'émerveillement, l'humilité, la sagesse pratique, la compassion et la présence attentive. Un chapitre recense les limites du champ, un autre l'ombre du pouvoir.", link:"#intelligence-spirituelle", linkLabel:"Lire la présentation"},
  {t:"Le Manager Fudōshin", s:"Traverser les tempêtes et devenir un leader du monde qui vient", y:"2026", by:"Alain Ruffion · paru le 29 octobre 2026 · relié, broché et Kindle", neuf:1, img:"cov_fudoshin.jpg", asin:"B0HPYS7LK2",
   d:"Les managers doivent tenir dans la tempête avec des outils conçus pour le beau temps. Le livre passe un siècle de sciences du management au crible de la preuve, puis décrit quatre piliers et treize compétences pour diriger en polycrise. Il sert de base au programme Fudōshin."},
@@ -1042,7 +1039,6 @@ var ARTS = [["Place de la clinique en psychologie clinique","Bendaoud Kanoune"],
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
 function cover(b){
   if (b.img) return '<img src="assets/'+b.img+'" alt="Couverture : '+esc(b.t)+'">';
-  if (b.remote) return '<div class="typo '+b.typo+'" aria-hidden="true"><i>Alain Ruffion</i><b>'+esc(b.t)+'</b><img src="assets/rosace-light.png" alt=""></div><img class="ph" src="'+b.remote+'" alt="Couverture : '+esc(b.t)+'" referrerpolicy="no-referrer" onerror="this.remove()">';
   return '<div class="typo '+b.typo+'"><i>Alain Ruffion</i><b>'+esc(b.t)+'</b><img src="assets/rosace-light.png" alt=""></div>';
 }
 document.getElementById("home-shelf").innerHTML = BOOKS.map(function(b){
@@ -1051,7 +1047,7 @@ document.getElementById("home-shelf").innerHTML = BOOKS.map(function(b){
 }).join("");
 document.getElementById("pub-list").innerHTML = BOOKS.map(function(b){
   var act = b.asin ? '<a class="btn btn-fir" href="'+amz(b.asin)+'" target="_blank" rel="noopener">Voir sur Amazon <i>→</i></a>'+(b.link ? '<a class="btn btn-line" href="'+b.link+'">'+b.linkLabel+'</a>' : '') : (b.link ? '<a class="btn btn-fir" href="'+b.link+'">'+b.linkLabel+' <i>→</i></a>' : '<a class="btn btn-ghost" href="#contact">Demander l\'ouvrage</a>');
-  var note = (b.img || b.remote) ? '' : '<small>Couverture provisoire dessinée pour ce site.</small>';
+  var note = b.img ? '' : '<small>Couverture provisoire dessinée pour ce site.</small>';
   return '<article class="pub rv"><div class="c">'+cover(b)+'</div><div><span class="yr">'+b.y+(b.neuf?' · Nouveauté':'')+'</span><h3>'+esc(b.t)+'</h3>'+(b.s?'<p class="sub">'+esc(b.s)+'</p>':'')+'<p class="by">'+esc(b.by)+'</p><p>'+esc(b.d)+'</p><div class="act">'+act+note+'</div></div></article>';
 }).join("");
 document.getElementById("home-presta").innerHTML = PRESTA.map(function(p,i){

@@ -226,8 +226,6 @@ def prerender(html):
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
             pg = b.new_page()
-            # les couvertures distantes sont simulées : sans réseau, leur onerror les retirerait du HTML
-            pg.route("**/*media-amazon*/**", lambda r: r.fulfill(body='<svg xmlns="http://www.w3.org/2000/svg" width="2" height="3"/>', content_type="image/svg+xml"))
             pg.goto("http://127.0.0.1:%d/_tmp.html" % srv.server_address[1])
             pg.wait_for_timeout(500)
             for i in DYNAMIC:
