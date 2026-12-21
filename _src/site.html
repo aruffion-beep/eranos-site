@@ -222,6 +222,7 @@ section.s{padding:96px 0;position:relative}
 .pub .sub{font-family:var(--display);font-size:20px;color:var(--ink-soft);margin-bottom:12px}
 .pub .by{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
 .pub p{max-width:40em}
+.pub p:not([class])+p{margin-top:14px}
 .pub .act{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .pub .act .btn{padding:14px 22px;font-size:13px}
 .pub .act small{font-size:14px;color:var(--ink-soft)}
@@ -531,7 +532,7 @@ footer svg.land{position:absolute;left:0;right:0;top:0;width:100%;height:150px;o
     <div class="wrap">
       <div class="head rv">
         <div><span class="lab">Publications</span><h2>Les livres de l'institut</h2></div>
-        <p>Deux livres viennent de paraître, Intelligence spirituelle et leadership et Le Manager Fudōshin. Le catalogue compte huit livres d'Alain Ruffion, seul ou en collaboration, et un chapitre dans un ouvrage collectif. Les titres disponibles s'ouvrent sur leur fiche Amazon.</p>
+        <p>Deux livres viennent de paraître, Intelligence spirituelle et leadership et Le Manager Fudōshin. Existential Education for the Age of Collapse suivra le 24 février 2027 chez Palgrave Macmillan. Le catalogue compte huit livres d'Alain Ruffion, seul ou en collaboration, et un chapitre dans un ouvrage collectif. Les titres disponibles s'ouvrent sur leur fiche Amazon.</p>
       </div>
       <div class="shelf rv" id="home-shelf"></div>
       <p style="margin-top:48px" class="rv"><a class="btn btn-fir" href="#publications">Toutes les publications <i>→</i></a></p>
@@ -972,12 +973,14 @@ var CONTACT = ["contact","eranos-institute.fr"].join("@");
 function amz(asin){ return "https://www.amazon.fr/dp/" + asin; }
 
 var BOOKS = [
- {t:"Intelligence spirituelle et leadership", s:"De l'ère de l'effondrement au renouveau civilisationnel", y:"2026", by:"Alain Ruffion · paru le 20 décembre 2026 · broché, 296 pages", neuf:1, img:"cov_intelligence.jpg", asin:"B0HX32GN48",
+ {t:"Intelligence spirituelle et leadership", s:"De l'ère de l'effondrement au renouveau civilisationnel", y:"2026", by:"Alain Ruffion · paru le 20 décembre 2026 · broché, 296 pages", tag:"Nouveauté", img:"cov_intelligence.jpg", asin:"B0HX32GN48",
   d:"Une civilisation entrée en polycrise a besoin de dirigeants formés à l'intelligence spirituelle, une compétence laïque, mesurable et qui s'entraîne. Alain Ruffion la définit comme une méta-compétence qui oriente six capacités déjà étudiées par la science : le sens de la vie, la transcendance et l'émerveillement, l'humilité, la sagesse pratique, la compassion et la présence attentive. Un chapitre recense les limites du champ, un autre l'ombre du pouvoir.", link:"#intelligence-spirituelle", linkLabel:"Lire la présentation"},
- {t:"Le Manager Fudōshin", s:"Traverser les tempêtes et devenir un leader du monde qui vient", y:"2026", by:"Alain Ruffion · paru le 29 octobre 2026 · relié, broché et Kindle", neuf:1, img:"cov_fudoshin.jpg", asin:"B0HPYS7LK2",
+ {t:"Existential Education for the Age of Collapse", s:"En français : une éducation existentielle pour l'âge de l'effondrement", y:"2027", tag:"À paraître", by:"Alain Ruffion · Palgrave Macmillan · en anglais, 240 pages · parution annoncée le 24 février 2027, relié et numérique", img:"cov_eeac.jpg", asin:"3032462649", amzLabel:"Précommander sur Amazon",
+  d:["L'école prépare à un métier et à des examens, rarement à vivre dans un monde qui atteint ses limites écologiques et où l'avenir devient incertain. Alain Ruffion propose un cadre éducatif qui forme aussi aux compétences existentielles, émotionnelles et adaptatives, pour que chacun, seul ou en groupe, sache faire face à la perte et se transformer.",
+  "Le livre aborde l'effondrement comme une situation à comprendre et à traverser, qui demande une autre sagesse pédagogique. Il s'appuie sur la psychologie, l'écologie, la théorie des systèmes et les sciences de l'éducation pour construire un « curriculum des limites ». On y apprend à lire les systèmes, à juger avec éthique quand rien n'est sûr, à régénérer ce qui a été abîmé et à se préparer aux grandes questions de l'existence.",
+  "Huit parties conduisent du diagnostic de la polycrise à la conception des programmes et à la formation des éducateurs, avec des modules pratiques sur l'hygiène numérique, la délibération collective et la résilience des communautés. Fruit de dix années de travail, l'ouvrage donne le cadre théorique des programmes de l'institut."], link:"https://link.springer.com/book/9783032462640", linkLabel:"Fiche de l'éditeur", linkExt:1},
+ {t:"Le Manager Fudōshin", s:"Traverser les tempêtes et devenir un leader du monde qui vient", y:"2026", by:"Alain Ruffion · paru le 29 octobre 2026 · relié, broché et Kindle", tag:"Nouveauté", img:"cov_fudoshin.jpg", asin:"B0HPYS7LK2",
   d:"Les managers doivent tenir dans la tempête avec des outils conçus pour le beau temps. Le livre passe un siècle de sciences du management au crible de la preuve, puis décrit quatre piliers et treize compétences pour diriger en polycrise. Il sert de base au programme Fudōshin."},
- {t:"Existential Education for the Age of Collapse", s:"", y:"2027", by:"Alain Ruffion · Palgrave Macmillan · en anglais · parution annoncée le 24 février 2027", img:"cov_eeac.jpg", asin:"3032462649",
-  d:"Dix années de travail sur l'éducation existentielle et la prévention des formes de désespoir qui, chez les jeunes comme chez les adultes, conduisent au repli, à la violence ou à l'effondrement intérieur. L'ouvrage donne le cadre théorique des programmes de l'institut."},
  {t:"Positive Existential Psychology for the Prevention of Extremism", s:"", y:"2025", by:"Alain Ruffion · Palgrave Macmillan · en anglais", img:"cov_pep.jpg", asin:"3031978013",
   d:"L'apport de la psychologie positive et existentielle à la prévention de la radicalisation violente, à partir de travaux menés en Europe, aux États-Unis, en Australie et dans la région MENA."},
  {t:"Aider les jeunes avec les outils de la psychologie positive", s:"", y:"2023", by:"Alain Ruffion · préface de Boris Cyrulnik · Rue de Seine", img:"cov_aider.jpg", asin:"2493270207",
@@ -1043,12 +1046,12 @@ function cover(b){
 }
 document.getElementById("home-shelf").innerHTML = BOOKS.map(function(b){
   var href = b.asin ? amz(b.asin) : (b.link || "#publications"), ext = b.asin ? ' target="_blank" rel="noopener"' : '';
-  return '<a class="bk" href="'+href+'"'+ext+'><div class="c">'+cover(b)+'</div><h3>'+esc(b.t)+'</h3><span>'+b.y+(b.neuf?' · Nouveauté':'')+'</span></a>';
+  return '<a class="bk" href="'+href+'"'+ext+'><div class="c">'+cover(b)+'</div><h3>'+esc(b.t)+'</h3><span>'+b.y+(b.tag?' · '+b.tag:'')+'</span></a>';
 }).join("");
 document.getElementById("pub-list").innerHTML = BOOKS.map(function(b){
-  var act = b.asin ? '<a class="btn btn-fir" href="'+amz(b.asin)+'" target="_blank" rel="noopener">Voir sur Amazon <i>→</i></a>'+(b.link ? '<a class="btn btn-line" href="'+b.link+'">'+b.linkLabel+'</a>' : '') : (b.link ? '<a class="btn btn-fir" href="'+b.link+'">'+b.linkLabel+' <i>→</i></a>' : '<a class="btn btn-ghost" href="#contact">Demander l\'ouvrage</a>');
+  var act = b.asin ? '<a class="btn btn-fir" href="'+amz(b.asin)+'" target="_blank" rel="noopener">'+(b.amzLabel || 'Voir sur Amazon')+' <i>→</i></a>'+(b.link ? '<a class="btn btn-line" href="'+b.link+'"'+(b.linkExt?' target="_blank" rel="noopener"':'')+'>'+b.linkLabel+'</a>' : '') : (b.link ? '<a class="btn btn-fir" href="'+b.link+'">'+b.linkLabel+' <i>→</i></a>' : '<a class="btn btn-ghost" href="#contact">Demander l\'ouvrage</a>');
   var note = b.img ? '' : '<small>Couverture provisoire dessinée pour ce site.</small>';
-  return '<article class="pub rv"><div class="c">'+cover(b)+'</div><div><span class="yr">'+b.y+(b.neuf?' · Nouveauté':'')+'</span><h3>'+esc(b.t)+'</h3>'+(b.s?'<p class="sub">'+esc(b.s)+'</p>':'')+'<p class="by">'+esc(b.by)+'</p><p>'+esc(b.d)+'</p><div class="act">'+act+note+'</div></div></article>';
+  return '<article class="pub rv"><div class="c">'+cover(b)+'</div><div><span class="yr">'+b.y+(b.tag?' · '+b.tag:'')+'</span><h3>'+esc(b.t)+'</h3>'+(b.s?'<p class="sub">'+esc(b.s)+'</p>':'')+'<p class="by">'+esc(b.by)+'</p>'+[].concat(b.d).map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'<div class="act">'+act+note+'</div></div></article>';
 }).join("");
 document.getElementById("home-presta").innerHTML = PRESTA.map(function(p,i){
   return '<a class="card" href="#prestations" data-jump="'+p.id+'"><span class="n">0'+(i+1)+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.r)+'</p><div class="meta">'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div><span class="go">En savoir plus →</span></a>';

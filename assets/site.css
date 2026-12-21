@@ -210,6 +210,7 @@ section.s{padding:96px 0;position:relative}
 .pub .sub{font-family:var(--display);font-size:20px;color:var(--ink-soft);margin-bottom:12px}
 .pub .by{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
 .pub p{max-width:40em}
+.pub p:not([class])+p{margin-top:14px}
 .pub .act{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .pub .act .btn{padding:14px 22px;font-size:13px}
 .pub .act small{font-size:14px;color:var(--ink-soft)}
