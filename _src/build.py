@@ -66,8 +66,8 @@ PAGES = {  # vue -> (fichier, titre, description)
     "formations": ("formations.html", "Formations ERANOS Institute : quarante modules", "Quarante modules de formation : travail social et socio-éducatif, prévention des radicalisations, psychologie positive, éducation positive."),
     "prestations": ("prestations.html", "Prestations ERANOS Institute", "Intelligence émotionnelle et efficacité managériale, ressources face à l'incertitude, médiation professionnelle, soft skills des jeunes en insertion."),
     "fudoshin": ("fudoshin.html", "Fudōshin, programme d'accompagnement des managers", "Fudōshin : trois mois en groupe de douze pour les managers, d'après le livre Le Manager Fudōshin d'Alain Ruffion."),
-    "intelligence-spirituelle": ("intelligence-spirituelle.html", "L'intelligence spirituelle des dirigeants et managers du XXIe siècle", "Définition, mesure, preuves et garde-fous de l'intelligence spirituelle des dirigeants, d'après l'ouvrage d'Alain Ruffion."),
-    "publications": ("publications.html", "Publications d'Alain Ruffion et d'ERANOS Institute", "Les livres d'Alain Ruffion : Le Manager Fudōshin, Existential Education for the Age of Collapse, Les orphelins de la République, et les autres."),
+    "intelligence-spirituelle": ("intelligence-spirituelle.html", "L'intelligence spirituelle des dirigeants et managers du XXIe siècle", "Définition, mesure, preuves et garde-fous de l'intelligence spirituelle des dirigeants, d'après le livre d'Alain Ruffion, Intelligence spirituelle et leadership."),
+    "publications": ("publications.html", "Publications d'Alain Ruffion et d'ERANOS Institute", "Les livres d'Alain Ruffion : Intelligence spirituelle et leadership, Le Manager Fudōshin, Existential Education for the Age of Collapse, Les orphelins de la République, et les autres."),
     "ressources": ("ressources.html", "Ressources en psychologie positive et psychopathologie", "Dix dossiers en psychologie clinique, psychopathologie et psychologie positive."),
     "contact": ("contact.html", "Contacter ERANOS Institute", "Adresse, téléphone et courriel d'ERANOS Institute, à Nice."),
 }
@@ -226,6 +226,8 @@ def prerender(html):
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
             pg = b.new_page()
+            # les couvertures distantes sont simulées : sans réseau, leur onerror les retirerait du HTML
+            pg.route("**/*media-amazon*/**", lambda r: r.fulfill(body='<svg xmlns="http://www.w3.org/2000/svg" width="2" height="3"/>', content_type="image/svg+xml"))
             pg.goto("http://127.0.0.1:%d/_tmp.html" % srv.server_address[1])
             pg.wait_for_timeout(500)
             for i in DYNAMIC:
