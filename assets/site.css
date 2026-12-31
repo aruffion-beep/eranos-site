@@ -211,6 +211,12 @@ section.s{padding:96px 0;position:relative}
 .pub .by{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
 .pub p{max-width:40em}
 .pub p:not([class])+p{margin-top:14px}
+.pub ul{margin:12px 0 12px 1.2em;max-width:38em}
+.pub blockquote{margin:14px 0 0;max-width:36em;font-family:var(--display);font-size:19px;font-style:italic;color:var(--ink-soft)}
+.pub .q4{margin-top:14px}
+.pub .q4 summary{cursor:pointer;color:var(--alp);font-weight:500;width:max-content;max-width:100%}
+.pub .q4[open] summary{margin-bottom:14px}
+.pub .q4 p+p,.pub .q4 ul+p{margin-top:14px}
 .pub .act{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .pub .act .btn{padding:14px 22px;font-size:13px}
 .pub .act small{font-size:14px;color:var(--ink-soft)}
